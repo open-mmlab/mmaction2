@@ -226,14 +226,15 @@ class ActionVisualizer(Visualizer):
                 prefix = 'Ground truth: '
                 texts.append(prefix + ('\n' + ' ' * len(prefix)).join(labels))
 
-            if draw_pred and 'pred_labels' in data_sample:
-                pred_labels = data_sample.pred_labels
-                idx = pred_labels.item.tolist()
+            if draw_pred and 'pred_label' in data_sample:
+                idx = data_sample.pred_label.tolist()
+                pred_score = data_sample.get('pred_score')
                 score_labels = [''] * len(idx)
                 class_labels = [''] * len(idx)
-                if draw_score and 'score' in pred_labels:
+                if (draw_score and pred_score is not None
+                        and not isinstance(pred_score, dict)):
                     score_labels = [
-                        f', {pred_labels.score[i].item():.2f}' for i in idx
+                        f', {pred_score[i].item():.2f}' for i in idx
                     ]
 
                 if classes is not None:
