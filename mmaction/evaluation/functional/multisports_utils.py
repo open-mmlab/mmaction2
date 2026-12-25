@@ -64,10 +64,12 @@ def iou3dt_voc(b1, b2, spatialonly=False, temporalonly=False):
     temporal_inter = tmax - tmin
     temporal_union = max(b1[-1, 0], b2[-1, 0]) - min(b1[0, 0], b2[0, 0])
 
-    tube1 = b1[int(np.where(
-        b1[:, 0] == tmin)[0]):int(np.where(b1[:, 0] == tmax)[0]) + 1, :]
-    tube2 = b2[int(np.where(
-        b2[:, 0] == tmin)[0]):int(np.where(b2[:, 0] == tmax)[0]) + 1, :]
+    t1_start = int(np.where(b1[:, 0] == tmin)[0].item())
+    t1_end = int(np.where(b1[:, 0] == tmax)[0].item()) + 1
+    t2_start = int(np.where(b2[:, 0] == tmin)[0].item())
+    t2_end = int(np.where(b2[:, 0] == tmax)[0].item()) + 1
+    tube1 = b1[t1_start:t1_end, :]
+    tube2 = b2[t2_start:t2_end, :]
 
     if temporalonly:
         return temporal_inter / temporal_union
